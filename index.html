@@ -2,458 +2,138 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ガチャゲーム</title>
-<style>
-body{
-    font-family: sans-serif;
-    background: linear-gradient(135deg,#1e3c72,#2a5298);
-    color:white;
-    text-align:center;
-    padding-top:50px;
-}
-
-h1{
-    margin-bottom:20px;
-}
-
-#gachaButton{
-    font-size:20px;
-    padding:15px 40px;
-    border:none;
-    border-radius:10px;
-    background:gold;
-    cursor:pointer;
-    transition:0.2s;
-}
-
-#gachaButton:hover{
-    transform:scale(1.1);
-}
-
-#result{
-    margin-top:40px;
-    font-size:28px;
-    font-weight:bold;
-}
-
-.card{
-    margin:30px auto;
-    width:200px;
-    height:250px;
-    border-radius:15px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:26px;
-    font-weight:bold;
-    color:white;
-}
-
-.r1{background:#888;}
-.r2{background:#4caf50;}
-.r3{background:#2196f3;}
-.r4{background:#9c27b0;}
-.r5{background:linear-gradient(45deg,gold,orange);}
-</style>
-</head>
-
-<body>
-
-<h1>🎰 ガチャゲーム</h1>
-
-<button id="gachaButton">ガチャを引く</button>
-
-<div id="result"></div>
-
-<script>
-
-const characters = [
-{ name:"スライム", rarity:1 },
-{ name:"ゴブリン", rarity:1 },
-
-{ name:"騎士", rarity:2 },
-{ name:"魔法使い", rarity:2 },
-
-{ name:"ドラゴンナイト", rarity:3 },
-{ name:"エルフ", rarity:3 },
-
-{ name:"大魔導士", rarity:4 },
-{ name:"聖騎士", rarity:4 },
-
-{ name:"伝説の勇者", rarity:5 }
-];
-
-function drawGacha(){
-
-    const r = Math.random();
-
-    let rarity;
-
-    if(r < 0.50) rarity = 1;
-    else if(r < 0.80) rarity = 2;
-    else if(r < 0.93) rarity = 3;
-    else if(r < 0.99) rarity = 4;
-    else rarity = 5;
-
-    const pool = characters.filter(c => c.rarity === rarity);
-    const result = pool[Math.floor(Math.random()*pool.length)];
-
-    const resultDiv = document.getElementById("result");
-
-    resultDiv.innerHTML = "ガチャ中...";
-
-    setTimeout(()=>{
-
-        resultDiv.innerHTML = `
-        <div class="card r${rarity}">
-        ★${rarity}<br>${result.name}
-        </div>
-        `;
-
-    },1000);
-}
-
-document.getElementById("gachaButton").onclick = drawGacha;
-
-</script>
-
-</body>
-</html>
-排出率
-
-★1 : 50%
-
-★2 : 30%
-
-★3 : 13%
-
-★4 : 6%
-
-★5 : 1%
-
-もし希望があれば、さらにスマホゲームっぽくして
-
-✨ ガチャ演出（光・レインボー）
-
-🎴 キャラ画像
-
-🔟 10連ガチャ
-
-📊 排出履歴
-
-💎 石を使うシステム
-
-なども追加した本格的なガチャゲーム版も作れます。
-
-文字化けを作成するアプリを作って。ただし、html、css、javascriptで作成して、全部一つのファイルになるようにコードを記述して。
-
-文字を入力すると 「文字化け風テキスト」に変換するアプリを、
-HTML + CSS + JavaScriptを1ファイルにまとめて作りました。
-
-そのまま mojibake.html などの名前で保存してブラウザで開けば使えます。
-（入力 → ボタン → 文字化け生成 → コピーも可能）
-
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<title>文字化けジェネレーター</title>
-
-<style>
-body{
-    font-family: sans-serif;
-    background: linear-gradient(135deg,#141e30,#243b55);
-    color:white;
-    text-align:center;
-    padding:40px;
-}
-
-h1{
-    margin-bottom:20px;
-}
-
-textarea{
-    width:80%;
-    height:120px;
-    font-size:16px;
-    padding:10px;
-    border-radius:8px;
-    border:none;
-}
-
-button{
-    margin:10px;
-    padding:12px 25px;
-    font-size:16px;
-    border:none;
-    border-radius:8px;
-    background:#00c6ff;
-    color:white;
-    cursor:pointer;
-}
-
-button:hover{
-    background:#0096c7;
-}
-
-#output{
-    margin-top:20px;
-    padding:15px;
-    background:#00000055;
-    border-radius:10px;
-    min-height:80px;
-    word-break:break-all;
-    font-size:18px;
-}
-</style>
-
-</head>
-<body>
-
-<h1>💻 文字化けジェネレーター</h1>
-
-<textarea id="input" placeholder="ここに文字を入力"></textarea><br>
-
-<button onclick="generate()">文字化けさせる</button>
-<button onclick="copyText()">コピー</button>
-
-<div id="output"></div>
-
-<script>
-
-const mojibakeChars = [
-"Ã","Â","¤","¦","§","¨","©","ª","«","¬","®","¯",
-"°","±","²","³","´","µ","¶","·","¸","¹","º","»",
-"¼","½","¾","¿","Ð","×","Ø","Þ","ß","ø","þ",
-"Ω","Ж","Я","Ψ","Σ","Λ","Й","Ц","Ф","Æ","Œ",
-"あ","い","う","え","お","漢","字","界"
-];
-
-function generate(){
-
-    const input = document.getElementById("input").value;
-    let result = "";
-
-    for(let i=0;i<input.length;i++){
-
-        if(Math.random() < 0.6){
-            result += mojibakeChars[Math.floor(Math.random()*mojibakeChars.length)];
-        }else{
-            result += input[i];
-        }
-
-        if(Math.random() < 0.3){
-            result += mojibakeChars[Math.floor(Math.random()*mojibakeChars.length)];
-        }
-    }
-
-    document.getElementById("output").textContent = result;
-}
-
-function copyText(){
-
-    const text = document.getElementById("output").textContent;
-
-    navigator.clipboard.writeText(text).then(()=>{
-        alert("コピーしました！");
-    });
-
-}
-
-</script>
-
-</body>
-</html>
-このアプリの機能
-
-入力テキストをランダムな文字化け風文字に変換
-
-結果をワンクリックでコピー
-
-完全に1ファイル構成
-
-希望があれば、さらに面白いバージョンも作れます：
-
-👾 本物の文字コード文字化け再現（UTF-8→Shift_JIS）
-
-🧪 3種類の文字化けモード
-
-🌈 ホラー風バグ文字（Zalgo）
-
-📱 スマホUIっぽいデザイン
-
-⚡ リアルタイム文字化け
-
-なども作れます。
-
-スマホゲームのシューティングゲームをイメージしたシューティングゲームを作ってみて。ただし、html、css、javascriptで作成して、全部一つのファイルになるようにコードを記述して
-
-スマホゲーム風の簡単なシューティングゲームを、HTML + CSS + JavaScriptを1つのファイルにまとめたコードです。
-そのまま shooting.html として保存してブラウザで開けば遊べます。
-
-操作
-
-← →キー：移動
-
-スペースキー：弾を発射
-
-敵を撃つとスコアアップ
-
-<!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="UTF-8">
-<title>シューティングゲーム</title>
+<title>お絵かきアプリ</title>
 
 <style>
 body{
     margin:0;
-    background:black;
-    color:white;
     font-family:sans-serif;
     text-align:center;
+    background:#f0f0f0;
 }
 
 h1{
     margin:10px;
 }
 
-#gameCanvas{
-    background:#000;
-    border:2px solid white;
-    display:block;
-    margin:auto;
+#toolbar{
+    margin:10px;
 }
 
-#score{
-    margin:10px;
-    font-size:20px;
+.color{
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    border:2px solid #444;
+    display:inline-block;
+    margin:5px;
+    cursor:pointer;
+}
+
+#canvas{
+    border:2px solid #333;
+    background:white;
+    touch-action:none;
+}
+
+button{
+    margin:5px;
+    padding:8px 15px;
 }
 </style>
-
 </head>
-
 <body>
 
-<h1>🚀 シューティングゲーム</h1>
-<div id="score">Score: 0</div>
+<h1>🎨 お絵かきアプリ</h1>
 
-<canvas id="gameCanvas" width="400" height="600"></canvas>
+<div id="toolbar">
+
+<div class="color" style="background:black" onclick="setColor('black')"></div>
+<div class="color" style="background:red" onclick="setColor('red')"></div>
+<div class="color" style="background:blue" onclick="setColor('blue')"></div>
+<div class="color" style="background:green" onclick="setColor('green')"></div>
+<div class="color" style="background:yellow" onclick="setColor('yellow')"></div>
+<div class="color" style="background:purple" onclick="setColor('purple')"></div>
+
+<br>
+
+ペンサイズ
+<input type="range" id="size" min="2" max="40" value="10">
+
+<button onclick="clearCanvas()">全消し</button>
+
+</div>
+
+<canvas id="canvas" width="350" height="500"></canvas>
 
 <script>
 
-const canvas = document.getElementById("gameCanvas");
+const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
 
-let score = 0;
+let drawing = false;
+let color = "black";
 
-const player = {
-    x:180,
-    y:540,
-    width:40,
-    height:40,
-    speed:6
-};
+ctx.lineCap = "round";
 
-let bullets = [];
-let enemies = [];
+function setColor(c){
+    color = c;
+}
 
-let keys = {};
+canvas.addEventListener("touchstart", start);
+canvas.addEventListener("touchmove", draw);
+canvas.addEventListener("touchend", stop);
 
-document.addEventListener("keydown", e=>{
-    keys[e.key] = true;
+canvas.addEventListener("mousedown", start);
+canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseup", stop);
 
-    if(e.key === " "){
-        shoot();
+function getPos(e){
+
+    const rect = canvas.getBoundingClientRect();
+
+    if(e.touches){
+        return {
+            x:e.touches[0].clientX - rect.left,
+            y:e.touches[0].clientY - rect.top
+        };
+    }else{
+        return {
+            x:e.clientX - rect.left,
+            y:e.clientY - rect.top
+        };
     }
-});
-
-document.addEventListener("keyup", e=>{
-    keys[e.key] = false;
-});
-
-function shoot(){
-    bullets.push({
-        x: player.x + player.width/2 - 3,
-        y: player.y,
-        width:6,
-        height:12,
-        speed:8
-    });
 }
 
-function spawnEnemy(){
-    enemies.push({
-        x:Math.random()*(canvas.width-40),
-        y:-40,
-        width:40,
-        height:40,
-        speed:2 + Math.random()*2
-    });
+function start(e){
+    drawing = true;
+    const pos = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x,pos.y);
 }
 
-setInterval(spawnEnemy,1000);
+function draw(e){
 
-function update(){
+    if(!drawing) return;
 
-    if(keys["ArrowLeft"]) player.x -= player.speed;
-    if(keys["ArrowRight"]) player.x += player.speed;
+    e.preventDefault();
 
-    if(player.x < 0) player.x = 0;
-    if(player.x + player.width > canvas.width)
-        player.x = canvas.width - player.width;
+    const pos = getPos(e);
 
-    bullets.forEach(b=> b.y -= b.speed);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = document.getElementById("size").value;
 
-    enemies.forEach(e=> e.y += e.speed);
-
-    bullets = bullets.filter(b => b.y > -20);
-    enemies = enemies.filter(e => e.y < canvas.height+40);
-
-    bullets.forEach((b,bi)=>{
-        enemies.forEach((e,ei)=>{
-            if(
-                b.x < e.x + e.width &&
-                b.x + b.width > e.x &&
-                b.y < e.y + e.height &&
-                b.y + b.height > e.y
-            ){
-                enemies.splice(ei,1);
-                bullets.splice(bi,1);
-                score += 10;
-                document.getElementById("score").textContent="Score: "+score;
-            }
-        });
-    });
-
+    ctx.lineTo(pos.x,pos.y);
+    ctx.stroke();
 }
 
-function draw(){
+function stop(){
+    drawing = false;
+}
 
+function clearCanvas(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    ctx.fillStyle="cyan";
-    ctx.fillRect(player.x,player.y,player.width,player.height);
-
-    ctx.fillStyle="yellow";
-    bullets.forEach(b=>{
-        ctx.fillRect(b.x,b.y,b.width,b.height);
-    });
-
-    ctx.fillStyle="red";
-    enemies.forEach(e=>{
-        ctx.fillRect(e.x,e.y,e.width,e.height);
-    });
-
 }
-
-function gameLoop(){
-    update();
-    draw();
-    requestAnimationFrame(gameLoop);
-}
-
-gameLoop();
 
 </script>
 
